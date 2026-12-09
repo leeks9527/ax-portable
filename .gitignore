@@ -1,0 +1,17 @@
+# runtime binaries and user state are built/copied locally, never committed
+runtime/
+linux-x64/
+state/
+workspace/
+node_modules/
+build/
+*.tar
+*.tar.gz
+*.tar.xz
+*.tgz
+*.zip
+*.key
+vault.json
+*.log
+tmp/
+cache/

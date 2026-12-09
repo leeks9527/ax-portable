@@ -1,0 +1,23 @@
+# 第三方声明（NOTICE）
+
+本仓库只包含脚本、配置、补丁与文档，**不包含**下列项目的源码或二进制。
+使用时请遵守各自许可证。
+
+| 组件 | 许可证 | 项目 |
+|---|---|---|
+| DeepSeek Harness (DSH) | MIT | https://github.com/deepseek-ai/deepseek-harness |
+| DS Bot | Apache-2.0 | https://github.com/Fei-Craft/DS-Bot |
+| Node.js | MIT-style | https://nodejs.org |
+| Ventoy | GPLv3+ | https://www.ventoy.net |
+| pnpm | MIT | https://pnpm.io |
+| npm | Artistic-2.0 | https://www.npmjs.com |
+
+## Ventoy 说明
+
+Ventoy 以 GPLv3+ 发布。若随盘分发包含 Ventoy 的安装介质，需遵守 GPLv3+
+的分发义务；本项目不修改 Ventoy 二进制，只在文档中引用其安装方式。
+
+## 补丁对象
+
+`patches/` 中的脚本修改的是使用者在本地安装的 DSH / DS Bot 副本。
+补丁本身以 MIT 发布；被修改文件的版权仍归上游项目所有。
