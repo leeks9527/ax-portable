@@ -197,3 +197,16 @@ Windows 与 Linux 共用 `state/dsh`，会话与 Bot 团队是同一份。
 - [ ] `Measure-Start.cmd` 冷启动 3–7 秒（Windows）
 - [ ] Linux `sh Linux-Start.sh` 能起来，浏览器可访问
 - [ ] 两侧会话、Bot 团队是同一份
+
+---
+
+## 九、更新
+
+Windows 上双击 `Update.cmd`：
+
+- 先查 npm 最新版；只更新有变化的一项。已最新会直接退出，不启动服务。
+- 更新前自动停 DSH，并备份到 `state\backup\update-<时间戳>\`。
+- 自动重打 4 个便携补丁（`bin/patches.mjs`，Node 版），启动验证 HTTP 401 后停服。
+- 失败自动回滚；日志在 `state\logs\update-<时间戳>.log`。
+- 只用盘内 Node，**不需要 Python**。
+- **备份不要手动删**；确认新版本稳定后再按需清理旧备份。
