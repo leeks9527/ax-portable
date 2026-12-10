@@ -208,6 +208,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3080/
 |---|---|---|
 | `Start-DSH.cmd` / `.ps1` | Windows | 启动。解析口令→解加密库→归一化路径→拉起服务→开浏览器 |
 | `Stop-DSH.cmd` / `.ps1` | Windows | 停止。按 pid → 端口占用者 → 仅本盘 runtime 进程 三级兜底 |
+| `Update.cmd` / `Update.ps1` | Windows | 双击自助更新：查 npm、只更新差异项、自动备份与失败回滚 |
 | `Linux-Start.sh` | Linux | 启动。显式导出 `AX_WORKSPACE_KEY`、归一化路径、解加密库 |
 | `Set-Keys.cmd` / `.ps1` | 通用 | 批量录入多家厂商 Key（菜单，掩码输入） |
 | `Set-Key.cmd` / `.ps1` | 通用 | 录入单把 Key，可传名称 |
@@ -218,7 +219,18 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3080/
 | `Fix-Clock-Windows.cmd` | Windows | 修双系统 8 小时时间差（管理员，一次性） |
 | `Repair-Sessions.cmd` | Windows | 手动修复会话目录不一致 |
 | `Clean-Stick.cmd` | Windows | 交接前清理会话/团队/日志/临时文件/回收站 |
-| `Check-Update.cmd` | Windows | 检查 DSH / DS Bot 新版本 |
+| `Check-Update.cmd` | Windows | 已并入 Update.cmd；保留为入口提示 |
+
+### Update / 自助更新
+
+双击 `Update.cmd`（Windows）即可。它会先查 npm 最新版，只更新有变化的一项；
+更新前自动备份到 `state\backup\update-<时间戳>\`，失败自动回滚。更新后自动重打
+4 个便携补丁（`bin/patches.mjs`，Node 版），启动验证 HTTP 401 后停服。
+
+- 更新前建议关掉 DSH；工具也会先停服。
+- 日志在 `state\logs\update-<时间戳>.log`。
+- 只用盘内 Node，**不需要 Python**。
+- 当前运行时：DSH `0.2.2-rc.5`、DS Bot `0.4.9`。
 
 ### 核心组件
 
@@ -229,6 +241,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:3080/
 | `bin/vault.mjs` | 加密库：`keygen / set / list / env / shell / remove` |
 | `bin/normalize-workspace.mjs` | 把工作区路径改写成当前系统可用 |
 | `bin/version-check.mjs`、`bin/get-dsh-version.mjs` | 版本检查 |
+| `bin/patches.mjs` | 便携补丁（Node 版，自包含；Update.cmd 调用） |
 | `configs/dsh.ini`、`configs/dsh-linux.ini` | 平台配置：入口、端口 3080、环境变量 |
 | `configs/_template.ini`、`configs/compat.ini` | 模板与兼容性档位表 |
 | `patches/` | 为 exFAT / 跨平台必须打的 DSH、DS Bot 补丁与说明 |
@@ -248,6 +261,7 @@ linux-x64/dsh/                           DSH 及其依赖
 
 然后在对应的 `state/dsh/profiles/` 里安装 DS Bot 插件（`npm i ds-bot`），
 并按 `patches/` 目录的说明打补丁——**升级 DSH 或 DS Bot 后必须重新打补丁**。
+Windows 上可直接双击 `Update.cmd`，自动完成升级、备份、重打补丁和 401 验证。
 
 ## 常见问题
 
