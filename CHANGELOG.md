@@ -2,6 +2,18 @@
 
 本文件记录所有较大变更。版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## 0.2.1 — 2026-12-10
+
+### Added
+
+- **Windows 双击自助更新**：`Update.cmd` / `Update.ps1`。查 npm 最新版，只更新有变化的一项；自动备份、失败回滚；启动验证 HTTP 401 后停服。
+- **补丁改为 Node 版** `bin/patches.mjs`，去掉 Python 依赖；`patches/*.py` 降为历史参考，不删除。
+- `Start-DSH.ps1` 增加 `-NoBrowser`，`Stop-DSH.ps1` 增加 `-NoPrompt`，供更新工具自动化调用。
+
+### Changed
+
+- DS Bot 0.4.7 → 0.4.9；DSH 保持 0.2.2-rc.5。
+
 ## 0.2.0 — 2026-12-09
 
 首个准备公开发布的版本。相比 0.1.0，重点是把**启动可靠性、密钥管理、跨系统一致性**做实。
