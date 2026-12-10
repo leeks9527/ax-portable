@@ -4,6 +4,8 @@
 #   * if the pid file is gone or stale, find the listener on the profile port
 #   * if that also fails, kill node processes running from this drive's runtime only
 # It never touches node processes outside this drive's runtime directory.
+# -NoPrompt: automation mode for Update.ps1 (do not wait for Enter).
+param([switch]$NoPrompt)
 
 $ErrorActionPreference = 'SilentlyContinue'
 $root  = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -78,7 +80,7 @@ Remove-Item $urlFile -Force -ErrorAction SilentlyContinue
 
 if (Test-Up) {
     Write-Host "DSH is still answering on port $port. Close it from Task Manager or reboot."
-    Read-Host 'Press Enter to close'
+    if (-not $NoPrompt) { Read-Host 'Press Enter to close' }
     exit 1
 }
 
