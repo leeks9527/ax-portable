@@ -8,6 +8,8 @@
 #     treats "port answers" as the real readiness signal, not the log text.
 #
 # Exit codes: 0 started/reused, 1 failed to start.
+# -NoBrowser: automation mode for Update.ps1 (no browser, no Read-Host wait).
+param([switch]$NoBrowser)
 
 $ErrorActionPreference = 'SilentlyContinue'
 $root  = Split-Path -Parent $MyInvocation.MyCommand.Path
@@ -57,7 +59,7 @@ if (Test-Up) {
     if (Test-Path $urlFile) { $u = (Get-Content $urlFile -Raw).Trim() }
     if (-not $u) { $u = Get-UrlFromLog }
     Write-Host "DSH is already running at $base"
-    if ($u) { Write-Host "URL: $u"; Start-Process $u } else { Start-Process $base }
+    if (-not $NoBrowser) { if ($u) { Write-Host "URL: $u"; Start-Process $u } else { Start-Process $base } }
     exit 0
 }
 
@@ -195,11 +197,11 @@ if ($up) {
     if ($url) {
         $url | Set-Content $urlFile
         Write-Host "URL: $url"
-        Start-Process $url
+        if (-not $NoBrowser) { Start-Process $url }
     } else {
         Write-Host "DSH is up at $base but the token URL was not captured."
         Write-Host "Open $base and paste the token from $log if it asks for one."
-        Start-Process $base
+        if (-not $NoBrowser) { Start-Process $base }
     }
     exit 0
 }
@@ -208,7 +210,7 @@ if ($bootFail) {
     Write-Host 'Port is already in use: another DSH (or a leftover one) is holding it.'
     Write-Host 'Run Stop-DSH.cmd first, then start again.'
     Write-Host "  details: $err"
-    Read-Host 'Press Enter to close'
+    if (-not $NoBrowser) { Read-Host 'Press Enter to close' }
     exit 1
 }
 
@@ -227,5 +229,5 @@ if (Test-Path $err) {
 if ($p -and -not $p.HasExited) {
     Write-Host "The process is still running (pid $($p.Id)); run Stop-DSH.cmd to stop it."
 }
-Read-Host 'Press Enter to close'
+if (-not $NoBrowser) { Read-Host 'Press Enter to close' }
 exit 1
